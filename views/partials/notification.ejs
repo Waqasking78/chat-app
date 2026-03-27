@@ -1,0 +1,56 @@
+    <div class="notification duration-300 transition-all fixed top-6 right-6 z-99999">
+        <% if (success && success.length> 0) { %>
+
+
+            <div class="success-notification notification w-full max-w-sm">
+                <div class="relative bg-[#1c1b1b]/90 backdrop-blur-xl border border-white/10 rounded-xl p-4 flex gap-3 shadow-lg overflow-hidden">
+
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-green-400"></div>
+
+                    <div class="text-green-400 text-xl flex items-start mt-0.5">
+                        <i class="ri-checkbox-circle-fill"></i>
+                    </div>
+
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-white text-sm">Success</h3>
+                        <p class="text-xs text-gray-400">
+                            <%= success[0] %>
+                        </p>
+                    </div>
+
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="ri-close-line text-lg"></i>
+                    </button>
+
+                </div>
+            </div>
+
+        <% } else if (error && error.length> 0) { %>
+            <div class="fail-notification notification w-full max-w-sm">
+                <div
+                    class="relative bg-[#1c1b1b]/90 backdrop-blur-xl border border-white/10 rounded-xl p-4 flex gap-3 shadow-lg overflow-hidden">
+
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-red-400"></div>
+
+                    <div class="text-red-400 text-xl flex items-start mt-0.5">
+                        <i class="ri-error-warning-fill"></i>
+                    </div>
+
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-white text-sm">Error</h3>
+                        <p class="text-xs text-gray-400">
+                            <%= error[0] %>
+                        </p>
+                    </div>
+
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="ri-close-line text-lg"></i>
+                    </button>
+
+                </div>
+            </div>
+
+        <% } %>
+    </div>
+
+    <script src="/js/notification.js"></script>

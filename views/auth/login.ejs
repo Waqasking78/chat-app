@@ -1,0 +1,95 @@
+<%- include("../partials/header") %> 
+
+<main class="min-h-screen flex items-center justify-center p-6 sm:p-12">
+  <div class="relative w-full max-w-[440px]">
+
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 opacity-20 blur-[80px] w-64 h-64 bg-white rounded-full pointer-events-none"></div>
+
+    <div class="relative bg-[#111111] border border-white/5 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden">
+      <div class="p-8 sm:p-10">
+
+        <!-- Header -->
+        <div class="flex flex-col items-center mb-10">
+          <h1 class="text-2xl font-bold tracking-tight text-white">Login</h1>
+        </div>
+
+        <!-- Form -->
+        <form action="/login" method="POST" class="space-y-6">
+
+          <!-- Email -->
+            <div class="flex flex-col gap-2">
+        <label for="username" class="text-xs font-semibold uppercase tracking-widest text-white/50 ml-1">
+          username
+        </label>
+        <div class="relative flex items-center bg-[#1a1a1a] rounded-lg border border-white/10 focus-within:border-white/30 transition-all duration-300">
+          <span class="material-symbols-outlined ml-4 text-white/40"><i class="ri-user-line"></i></span>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="username"
+            required
+            class="w-full outline-none bg-transparent border-none focus:ring-0 px-4 py-3.5 text-white placeholder:text-white/40 text-sm"
+          />
+        </div>
+            </div>
+
+          <!-- Password -->
+
+         <div class="flex flex-col gap-2">
+        <label for="password" class="text-xs font-semibold uppercase tracking-widest text-white/50 ml-1">
+          Password
+        </label>
+        <div class="relative flex items-center bg-[#1a1a1a] rounded-lg border border-white/10 focus-within:border-white/30 transition-all duration-300">
+          <span class="material-symbols-outlined ml-4 text-white/40"><i class="ri-lock-line"></i></span>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="••••••••"
+            required
+            class="w-full outline-none bg-transparent border-none focus:ring-0 px-4 py-3.5 text-white placeholder:text-white/40 text-sm"
+          />
+        </div>
+      </div>
+      
+
+          <!-- Button -->
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full bg-white hover:bg-white/80 text-black font-bold py-4 rounded-lg transition-all duration-200 active:scale-[0.98] shadow-lg shadow-black/20"
+            >
+              Login
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="mt-8 pt-8 border-t border-white/5 flex flex-col items-center">
+          <p class="text-sm text-white/50">
+            Don't have an account?
+            <a href="/register" class="text-white font-semibold hover:underline ml-1">
+              Signup
+            </a>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Glass overlay -->
+      <div class="absolute inset-0 pointer-events-none opacity-40 bg-linear-to-br from-white/10 to-transparent"></div>
+    </div>
+
+    <!-- Decorative dots -->
+    <div class="mt-12 flex justify-center space-x-8 opacity-30">
+      <div class="w-2 h-2 rounded-full bg-white/30"></div>
+      <div class="w-2 h-2 rounded-full bg-white/30"></div>
+      <div class="w-2 h-2 rounded-full bg-white/30"></div>
+    </div>
+
+  </div>
+</main>
+
+<%- include("../partials/footer") %> 

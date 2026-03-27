@@ -1,0 +1,104 @@
+<%- include("../partials/header") %>
+
+<main>
+  <div class="min-h-screen bg-black text-white font-body">
+
+    <!-- Sidebar -->
+    <%- include("../partials/computerSidebar") %>
+
+    <!-- Header -->
+    <header class="md:left-64 fixed left-0 top-0 flex justify-between w-full items-center px-6 py-4 border-b border-white/5 bg-[#111] z-40">
+
+      <!-- Left -->
+      <div class="flex items-center gap-4">
+        <a href="<%= previousUrl %>" class="cursor-pointer p-2 hover:bg-[#1f1f1f] rounded-lg transition active:scale-95">
+          <i class="ri-arrow-left-line text-lg"></i>
+        </a>
+
+        <h2 class="text-lg font-semibold">
+          Start New Conversation
+        </h2>
+      </div>
+
+      <!-- Right -->
+      <button class="p-2 hover:bg-[#1f1f1f] rounded-lg transition active:scale-95">
+        <i class="ri-more-2-fill text-lg"></i>
+      </button>
+
+    </header>
+
+    <!-- Content -->
+    <div class="pt-24 pb-28 md:pl-64">
+      <div class="px-6 space-y-8">
+
+        <!-- Search -->
+        <div class="relative">
+          <i class="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-white/40"></i>
+          <input 
+            type="text"
+            placeholder="Search friends..."
+            class="w-full bg-[#0a0a0a] border border-white/10 focus:border-white/20 rounded-xl py-4 pl-12 pr-4 text-white placeholder:text-white/40 outline-none transition"
+          />
+        </div>
+
+        <!-- Suggested -->
+        <div>
+          <h3 class="text-[11px] uppercase tracking-[0.2em] text-white/40 mb-4">
+            Suggested
+          </h3>
+
+          <div class="space-y-3">
+
+            <% if (friends.length > 0) { %>
+              <% friends.forEach(friend => { %>
+                <div class="flex items-center justify-between p-3 bg-[#111] hover:bg-[#1a1a1a] rounded-xl transition">
+                <div class="flex items-center gap-4">
+                  <div class="relative">
+                    <img src="https://i.pravatar.cc/100?img=1" class="w-12 h-12 rounded-full object-cover"/>
+                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-black"></span>
+                  </div>
+  
+                  <div>
+                    <p class="font-semibold"><%= friend.username %> </p>
+                    <!-- <p class="text-xs text-white/50">Online</p> -->
+                  </div>
+                </div>
+  
+                <a href="/chat/<%= friend._id %>" class="px-4 py-2 text-sm border border-white/10 hover:bg-white hover:text-black rounded-lg transition">
+                  Message
+                </a>
+              </div>
+              <% }) %>
+            <% } else { %>
+              <div class="py-10 text-center text-white/50">No friends found</div>
+            <% } %> 
+
+          </div>
+        </div>
+
+        <!-- Create Group
+        <div class="pt-6 border-t border-white/5">
+          <button class="flex items-center gap-4 w-full p-4 bg-[#111] hover:bg-[#1a1a1a] rounded-xl transition">
+
+            <div class="w-12 h-12 flex items-center justify-center rounded-full border border-dashed border-white/20">
+              <i class="ri-group-line text-lg"></i>
+            </div>
+
+            <div class="text-left">
+              <p class="font-semibold">Create New Group</p>
+              <p class="text-xs text-white/50">Chat with multiple friends</p>
+            </div>
+
+          </button>
+        </div> -->
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Mobile Nav -->
+  <%- include("../partials/mobileNav") %>
+</main>
+
+<%- include("../partials/footer") %>

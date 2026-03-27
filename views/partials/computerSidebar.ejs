@@ -1,0 +1,34 @@
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-64 bg-black border-r border-white/10 flex-col p-6 z-9999">
+  <div class="logo mb-10 h-10 max-w-40">
+    <img src="/uploads/logo.png" class="h-full w-full object-cover object-center" alt="Logo"></img>
+  </div>
+
+  <nav class="flex-1 space-y-2">
+    <a href="/chat" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-lg transition <%= currentUrl === "/chat" ? "bg-white/10 text-white font-bold" : "text-white/60 font-normal" %> ">
+      <i class="ri-chat-3-line text-lg"></i>
+      Chat
+    </a>
+
+    <a href="/discover" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-lg transition <%= currentUrl === "/discover" ? "bg-white/10 text-white font-bold" : "text-white/60 font-normal" %> ">
+      <i class="ri-search-line text-lg"></i>
+      Discover
+    </a>
+
+    <a href="/requests" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-lg transition <%= currentUrl === "/requests" ? "bg-white/10 text-white font-bold" : "text-white/60 font-normal" %> ">
+      <i class="ri-user-add-line text-lg"></i>
+      Requests
+    </a>
+
+    <a href="/profile" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-lg transition <%= currentUrl === "/profile" ? "bg-white/10 text-white font-bold" : "text-white/60 font-normal" %> ">
+      <i class="ri-user-line text-lg"></i>
+      Profile
+    </a>
+  </nav>
+
+  <div class="mt-auto">
+    <a href="/logout" class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-red-600/40 rounded-lg transition">
+      <i class="ri-logout-box-line text-lg"></i>
+      Logout
+    </a>
+  </div>
+</aside>

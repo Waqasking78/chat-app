@@ -1,0 +1,23 @@
+  <nav class="md:hidden fixed bottom-0 w-full bg-black border-t border-white/10 flex justify-around items-center py-3">
+
+    <a href="/chat" class="flex h-14 w-14 justify-center rounded-lg flex-col items-center <%= currentUrl === "/chat" ? "bg-white/10 text-white font-bold" : "text-white/60 font-normal" %> ">
+      <i class="ri-chat-3-line"></i>
+      <span class="text-[10px]">Chat</span>
+    </a>
+
+    <a href="/discover" class="flex h-14 w-14 justify-center rounded-lg flex-col items-center <%= currentUrl === "/discover" ? "bg-white/10 text-white font-bold" : "text-white/60 font-normal" %> ">
+      <i class="ri-search-line"></i>
+      <span class="text-[10px]">Discover</span>
+    </a>
+
+    <a href="/requests" class="flex h-14 w-14 justify-center rounded-lg flex-col items-center <%= currentUrl === "/requests" ? "bg-white/10 text-white font-bold" : "text-white/60 font-normal" %> ">
+      <i class="ri-user-add-line"></i>
+      <span class="text-[10px]">Requests</span>
+    </a>
+
+    <a href="/profile" class="flex h-14 w-14 justify-center rounded-lg flex-col items-center <%= currentUrl === "/profile" ? "bg-white/10 text-white font-bold" : "text-white/60 font-normal" %> ">
+      <i class="ri-user-line"></i>
+      <span class="text-[10px]">Profile</span>
+    </a>
+
+  </nav>

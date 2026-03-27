@@ -1,0 +1,87 @@
+<%- include("../partials/header") %>
+  <main>
+    <div class="min-h-screen bg-black text-white font-body">
+
+      <%- include("../partials/computerSidebar") %>
+        <header class="md:left-64 fixed left-0 top-0 flex justify-between w-full items-center px-6 py-4 border-b border-white/5 bg-[#111]">
+
+          <h2 class="text-lg font-semibold">Dashboard</h2>
+
+          <div class="flex items-center gap-4">
+
+            <button class="p-2 hover:bg-[#1f1f1f] rounded-lg transition">
+              <i class="ri-search-line text-lg"></i>
+            </button>
+
+            <button class="p-2 hover:bg-[#1f1f1f] rounded-lg transition">
+              <i class="ri-notification-3-line text-lg"></i>
+            </button>
+
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfHu9uShdFJrIdwX_RMWirFSqZg5ekNYw-aUtcv5Y4U7RoJEQeWHFIuFO5L6_SFK1cEdh8FNz89KvRwohWyyPtIYJhze6JCCSDgN5byppqEThq_stNVqAiHhw-25x1K_AmKoQd2jNHul9HpzWKfERDfenN-fClGuqgnOggv9MG3p3LUYWoqTNxnSeqK9oKZdhTjYyP2KFUvxPeXBeeVXpUVcvSO2K2_P3zS1vF9gwGGsKKJtOfRi6jGM1zyNICLJuP3FlfWn6794A"
+              class="w-8 h-8 rounded-full object-cover" />
+
+          </div>
+
+        </header>
+
+        <!-- Content -->
+        <div class="pt-24 pb-28 md:pl-64">
+          <div class="wrapper px-6 space-y-6">
+            
+          <div>
+            <h3 class="text-2xl font-bold">Recent Chats</h3>
+            <p class="text-white/60 text-sm">Your conversations</p>
+          </div>
+
+          <!-- Chat List -->
+          <div class="space-y-3">
+
+            <!-- Chat Item -->
+             <% if (conversations.length > 0) { %>
+              <% conversations.forEach(conversation => { %>
+                <a href="/chat/<%= conversation.userId%>" class="flex items-center gap-4 p-4 bg-[#111] hover:bg-[#1a1a1a] rounded-xl transition">
+
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8eLCiGHa_2S0MHeW7ND7XPxCYDaGTmNBeQrd6lW2sKNI34w68pHnnFdvxVaKxfXtBiLLzXASAHO98oUMTXXi45V1BS44ywlBH2I_cLcRFvUHQ4K_UcKBBRV_bP139JgtKHWquXb7En__rDGTRNu3YQduaTPead5cufBsbeu3aJZFQouGXtbQqDagiUz-10eYqutEPUnQYMSnnStWit926GQI4_N1XUGvpv2jHB3UHRvxw0jUF0d5s085_VTTphfexDGWRqlQAmjw"
+                class="w-12 h-12 rounded-full object-cover" />
+
+              <div class="flex-1">
+                <div class="flex justify-between">
+                  <h4 class="font-semibold"><%= conversation.username %> </h4>
+                  <span class="text-xs text-white/50">12:42 PM</span>
+                </div>
+                <div class="text-sm text-white/60 truncate wrap-break-word max-w-40">
+                  <%= conversation.lastMessage %> 
+                </div>
+              </div>
+
+              </a>
+              <% }) %>
+              <% } else { %>
+                <div class="flex items-center justify-center py-10 w-full">
+                  <p class="text-white/60 text-sm">No conversations found</p>
+                </div>
+              <% } %>
+
+          </div>
+
+          </div>
+        </div>
+
+        <!-- Floating Button -->
+        <a 
+          href="/new/conversation"
+          class="fixed bottom-24 right-4 md:bottom-6 md:right-6 w-14 h-14 bg-white text-black rounded-xl flex items-center justify-center shadow-lg hover:scale-95 transition">
+          <i class="ri-add-line text-xl"></i>
+        </a>
+
+    </div>
+
+    </div>
+
+    <%- include("../partials/mobileNav") %>
+  </main>
+
+
+  <%- include("../partials/footer") %>

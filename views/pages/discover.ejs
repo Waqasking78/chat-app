@@ -1,0 +1,48 @@
+<%- include("../partials/header") %>
+
+<div class="bg-black text-white min-h-screen font-body">
+
+  <!-- Sidebar -->
+<%- include("../partials/computerSidebar") %> 
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 md:left-64 right-0 z-30 bg-black border-b border-white/10 flex items-center justify-between px-6 py-4">
+    <h2 class="text-xl font-bold">Users</h2>
+
+    <button class="p-2 hover:bg-white/10 rounded-lg transition">
+      <i class="ri-filter-3-line"></i>
+    </button>
+  </header>
+
+  <!-- Main -->
+  <main class="pt-24 pb-28 md:pb-10 md:pl-64 ">
+
+    <div class="max-w-3xl mx-auto px-6">
+
+      <!-- Search -->
+      <div class="mb-10 relative">
+        <i class="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-white/40"></i>
+        <input
+          type="text"
+          placeholder="Search users..."
+          class="search-inp w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-sm text-white placeholder-white/40 focus:outline-none focus:border-white/30"
+        >
+      </div>
+
+      <!-- Users -->
+      <div class="user-container space-y-4">
+        <div class="h-full w-full flex items-center justify-center text-white/50">Search Users Here.</div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Bottom Nav -->
+  <%- include("../partials/mobileNav") %>
+
+
+  <script src="/js/users.js"></script>
+</div>
+
+<%- include("../partials/footer") %>
